@@ -1,0 +1,16 @@
+http://127.0.0.1:8437 {
+    handle {
+        # Resolve the root directory for the app
+        root * /home/{$LINUX_USER}/apps/code-igniter-3-app
+        try_files {path} {path}/ /index.php?{query}
+
+        # Upstream PHP-FPM
+        php_fastcgi unix//home/{$LINUX_USER}/apps/code-igniter-3-app/run/php-fpm/code-igniter-3-app.sock {
+            header_down -X-Powered-By
+            header_down -Server
+        }
+
+        # Allow caddy to serve static files
+        file_server
+    }
+}
