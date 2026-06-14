@@ -1,4 +1,4 @@
-http://127.0.0.1:8437 {
+http://:8437 {
     handle {
         # Resolve the root directory for the app
         root * /home/{$LINUX_USER}/apps/code-igniter-3-app
